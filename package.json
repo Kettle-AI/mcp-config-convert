@@ -1,0 +1,40 @@
+{
+  "name": "mcp-config-convert",
+  "version": "0.1.0",
+  "description": "Convert MCP server settings between Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Zed, Gemini CLI, Codex, opencode, LM Studio and Kettle.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "files": [
+    "src",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude-desktop",
+    "cursor",
+    "vscode",
+    "codex",
+    "config",
+    "converter"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kettle-AI/mcp-config-convert.git"
+  },
+  "homepage": "https://github.com/Kettle-AI/mcp-config-convert#readme",
+  "license": "MIT"
+}
