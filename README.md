@@ -221,18 +221,6 @@ flowchart LR
 3. **Variables.** Every `${env:NAME}` and `{env:NAME}` becomes `${NAME}` (`src/vars.js`). VS Code's `${input:id}` prompts have no match anywhere else, so they become environment variables, with a warning. Editor variables like `${workspaceFolder}` are left alone.
 4. **Write.** For each server, in order: leave it out if it's turned off and the app can't hold that; write its variables the app's way; run it through mcp-remote if the app can't reach it; drop `cwd` if the app has no setting for it. Then it's shaped and wrapped the app's way (`src/formats.js`). JSON comes out the way people write it, with short lists on one line.
 
-## What's in the repo
-
-| File | What it does |
-| --- | --- |
-| `src/index.js` | `parse()`, `write()` and `convert()`: the forgiving reader and the one shape every server goes through |
-| `src/formats.js` | What each app can do, and how to write for it, mcp-remote and Codex's TOML included |
-| `src/vars.js` | Environment variable references, read and written each app's way |
-| `src/toml.js` | Reads and writes the part of TOML that Codex settings use |
-| `index.d.ts` | TypeScript types for all of it |
-| `examples/convert.js` | Converts a settings file from the command line |
-| `tests/convert.test.js` | Every app's shape in and out, variables, bridging, warnings and round trips |
-
 ## Development
 
 ```sh
@@ -240,11 +228,6 @@ npm test
 ```
 
 Runs Node's own test runner. One test converts the same settings to every app and reads them back, to check nothing an app can hold is lost on the way.
-
-## Related
-
-- [gguf-peek](https://github.com/Kettle-AI/gguf-peek) reads a GGUF model's header without loading it.
-- [llama-server-node](https://github.com/Kettle-AI/llama-server-node) starts llama.cpp's server from Node.js.
 
 ## Licence
 
